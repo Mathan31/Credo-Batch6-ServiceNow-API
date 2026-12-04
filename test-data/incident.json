@@ -1,0 +1,31 @@
+{
+  "table": "incident",
+  "positive": {
+    "create": {
+      "short_description": "[PW-API] Email service is not responding",
+      "description": "Users in the London office cannot send or receive email since 09:00.",
+      "urgency": "2",
+      "impact": "2",
+      "category": "software",
+      "contact_type": "email"
+    },
+    "update": {
+      "short_description": "[PW-API] Email service is not responding - investigating",
+      "urgency": "1",
+      "impact": "1",
+      "work_notes": "Updated by Playwright API test (PUT)."
+    },
+    "queryFields": "sys_id,number,short_description,active,urgency,impact"
+  },
+  "negative": {
+    "invalidSysId": "00000000000000000000000000000000",
+    "missingMandatoryFields": {
+      "description": "Incident submitted without short_description, caller or category."
+    }
+  },
+  "expected": {
+    "notFoundStatus": 404,
+    "notFoundMessage": "No Record found",
+    "newState": "1"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "table": "change_request",
+  "positive": {
+    "create": {
+      "short_description": "[PW-API] Upgrade database server memory",
+      "description": "Increase RAM on the reporting database server from 32GB to 64GB.",
+      "type": "normal",
+      "priority": "4",
+      "justification": "Reports are timing out during month-end processing.",
+      "implementation_plan": "Shut down server, install memory, restart services.",
+      "backout_plan": "Remove the new memory modules and restart.",
+      "test_plan": "Run the month-end report and confirm it completes."
+    },
+    "update": {
+      "short_description": "[PW-API] Upgrade database server memory - rescheduled",
+      "priority": "3",
+      "work_notes": "Updated by Playwright API test (PUT)."
+    },
+    "queryFields": "sys_id,number,short_description,type,state,priority"
+  },
+  "negative": {
+    "invalidSysId": "00000000000000000000000000000000",
+    "incomplete": {
+      "description": "Change submitted without short_description, plans or schedule."
+    }
+  },
+  "expected": {
+    "notFoundStatus": 404,
+    "notFoundMessage": "No Record found",
+    "newState": "-5",
+    "defaultType": "normal"
+  }
+}

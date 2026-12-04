@@ -1,0 +1,21 @@
+{
+  "name": "servicenow-api-framework",
+  "version": "1.0.0",
+  "description": "Beginner-friendly Playwright + TypeScript API automation framework for the ServiceNow Table API",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:incident": "playwright test tests/incident.spec.ts",
+    "test:change": "playwright test tests/changeRequest.spec.ts",
+    "test:list": "playwright test --list",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  }
+}
